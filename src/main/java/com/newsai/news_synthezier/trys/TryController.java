@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+
 import java.util.List;
 
 // Sandbox controller for inspecting AI models
@@ -56,6 +57,7 @@ public class TryController {
 
 
     }
+
     //This endpoint provides downloading the audio file
     @PostMapping(value = "/audios",consumes = MediaType.APPLICATION_JSON_VALUE,produces = "audio/mpeg")
     public ResponseEntity<?> getAudio(
@@ -85,14 +87,17 @@ public class TryController {
 
     }
 
+
     //Full pipeline = extracting news + audio creation + image creation + video creation
     // For a image or images
-    @PostMapping(value = "/concatVideos",consumes = MediaType.MULTIPART_FORM_DATA_VALUE,produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
+    @PostMapping(value = "/concatVideos",consumes = MediaType.MULTIPART_FORM_DATA_VALUE,produces = "video/mp4")
     public ResponseEntity<?> getVideosFromFile(
             @RequestPart MultipartFile[] multipartFile
     ){
         return ResponseEntity
                 .status(HttpStatus.OK)
+                .contentType(MediaType.valueOf("video/mp4"))
+                .header(HttpHeaders.CONTENT_DISPOSITION,"attachment; filename=\"news_video.mp4\"")
                 .body(newsService.synthesizeNewsAndReturn(multipartFile));
 
 

@@ -23,19 +23,14 @@ public class NewsService implements NewsServiceInterface {
     private UploadService uploadService;
 
 
-    public NewsService(
-            AiChatService chatService,
-            AiImageService imageService,
-            AiTextToSpeechService textToSpeechService,
-            UploadService uploadService
+    public NewsService(AiChatService chatService, AiImageService imageService,
+            AiTextToSpeechService textToSpeechService, UploadService uploadService
             ) {
         this.chatService = chatService;
         this.imageService = imageService;
         this.textToSpeechService = textToSpeechService;
         this.uploadService = uploadService;
     }
-
-
 
     @Override
     public String synthesizeNewsAndUpload(MultipartFile[] files, UploadRequest uploadRequest) {
@@ -156,7 +151,4 @@ public class NewsService implements NewsServiceInterface {
                 """.formatted(summary);
         return chatService.chat(prompt);
     }
-
-
-
 }

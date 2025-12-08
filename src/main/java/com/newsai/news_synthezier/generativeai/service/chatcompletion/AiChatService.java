@@ -23,7 +23,6 @@ public class AiChatService {
         this.client = client;
     }
 
-
     public String chat(String message) {
         return client.prompt()
                 .user(message)
@@ -129,7 +128,5 @@ public class AiChatService {
 
 
     }
-
-
 
 }

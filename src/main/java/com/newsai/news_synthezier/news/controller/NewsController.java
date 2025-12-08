@@ -45,9 +45,6 @@ public class NewsController {
                     .body(newsService.synthesizeNewsAndUpload(multipartFile,request));
         }
 
-
-
     }
-
 
 }

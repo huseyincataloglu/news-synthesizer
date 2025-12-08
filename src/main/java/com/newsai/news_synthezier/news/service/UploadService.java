@@ -18,7 +18,7 @@ public class UploadService {
 
         ResponseEntity<Void> result = restClient.post()
                 .uri(url)
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .contentType(MediaType.valueOf("video/mp4"))
                 .body(video)
                 .retrieve()
                 .toBodilessEntity();

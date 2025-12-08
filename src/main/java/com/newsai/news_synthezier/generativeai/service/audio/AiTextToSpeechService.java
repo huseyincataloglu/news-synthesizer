@@ -14,7 +14,6 @@ public class AiTextToSpeechService {
         this.textToSpeechModel = textToSpeechModel;
     }
 
-
     public byte[] narrate(String prompt) {
         TextToSpeechPrompt textToSpeechPrompt = new TextToSpeechPrompt(prompt);
         return textToSpeechModel.call(textToSpeechPrompt).getResult().getOutput();
